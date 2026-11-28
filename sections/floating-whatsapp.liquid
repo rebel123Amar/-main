@@ -19,55 +19,64 @@
       "id": "position",
       "label": "Button Position",
       "options": [
-        { "value": "left", "label": "Bottom Left" },
-        { "value": "right", "label": "Bottom Right" }
+        { "value": "right", "label": "Right Side (Near TOTAL)" },
+        { "value": "left", "label": "Left Side" }
       ],
-      "default": "left"
+      "default": "right"
     },
     {
       "type": "range",
-      "id": "bottom_space",
-      "label": "Bottom Spacing (px)",
-      "min": 10,
-      "max": 120,
-      "step": 2,
-      "default": 24
+      "id": "top_space",
+      "label": "Top Distance Desktop (px)",
+      "min": 60,
+      "max": 500,
+      "step": 4,
+      "default": 212
     },
     {
       "type": "range",
-      "id": "side_space",
-      "label": "Side Spacing Desktop (px)",
-      "min": 6,
-      "max": 120,
-      "step": 2,
-      "default": 16
+      "id": "top_space_mobile",
+      "label": "Top Distance Mobile (px)",
+      "min": 60,
+      "max": 500,
+      "step": 4,
+      "default": 236
     },
     {
       "type": "range",
-      "id": "side_space_mobile",
-      "label": "Side Spacing Mobile (px)",
+      "id": "right_space",
+      "label": "Right Spacing Desktop (px)",
       "min": 4,
-      "max": 40,
+      "max": 120,
       "step": 2,
-      "default": 8
+      "default": 14
     },
     {
       "type": "range",
-      "id": "size",
+      "id": "right_space_mobile",
+      "label": "Right Spacing Mobile (px)",
+      "min": 4,
+      "max": 60,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
       "label": "Button Size Desktop (px)",
-      "min": 44,
-      "max": 100,
+      "min": 36,
+      "max": 80,
       "step": 2,
-      "default": 60
+      "default": 46
     },
     {
       "type": "range",
-      "id": "size_mobile",
+      "id": "icon_size_mobile",
       "label": "Button Size Mobile (px)",
-      "min": 38,
+      "min": 34,
       "max": 70,
       "step": 2,
-      "default": 48
+      "default": 42
     },
     {
       "type": "color",
@@ -97,53 +106,41 @@
 
 {% if section.settings.enable %}
 <style>
-#wa-bounce-{{ section.id }} {
+#wa-bounce-{{ section.id }},
+#wa-bounce-{{ section.id }}.right,
+#wa-bounce-{{ section.id }}.left {
   position: fixed !important;
-  bottom: {{ section.settings.bottom_space | default: 24 }}px !important;
-  left: {{ section.settings.side_space | default: 16 }}px !important;
-  right: auto !important;
+  top: {{ section.settings.top_space | default: 212 }}px !important;
+  bottom: auto !important;
+  right: {{ section.settings.right_space | default: 14 }}px !important;
+  left: auto !important;
   z-index: 99999999 !important;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-}
-
-#wa-bounce-{{ section.id }}.left,
-#wa-bounce-{{ section.id }}.right {
-  left: {{ section.settings.side_space | default: 16 }}px !important;
-  right: auto !important;
-}
-
-/* HIDE WHATSAPP BUTTON INSTANTLY WHEN CART DRAWER IS OPEN */
-body:has(cart-drawer.active) #wa-bounce-{{ section.id }},
-body:has(.drawer.active) #wa-bounce-{{ section.id }},
-body:has(#CartDrawer.active) #wa-bounce-{{ section.id }},
-body.overflow-hidden #wa-bounce-{{ section.id }},
-body.cart-drawer-open #wa-bounce-{{ section.id }},
-body.is-drawer-open #wa-bounce-{{ section.id }},
-#wa-bounce-{{ section.id }}.cart-open-hidden {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+  transition: top 0.2s ease, opacity 0.2s ease;
 }
 
 #wa-bounce-{{ section.id }} a {
-  width: {{ section.settings.size | default: 60 }}px;
-  height: {{ section.settings.size | default: 60 }}px;
+  width: {{ section.settings.icon_size | default: 46 }}px;
+  height: {{ section.settings.icon_size | default: 46 }}px;
   background: {{ section.settings.bg_color | default: '#25D366' }};
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.28);
   text-decoration: none;
 }
 
 #wa-bounce-{{ section.id }} img {
-  width: 55%;
-  height: 55%;
+  width: 56%;
+  height: 56%;
 }
 
-/* Animations */
+/* Leave clean breathing space beside 'TOTAL' heading in Cart Drawer so WhatsApp icon never covers the text */
+#CartDrawer-ColumnTotal {
+  padding-right: 60px !important;
+}
+
+/* Gentle bounce so it stays neatly inside the TOTAL strip without touching milestone bar or price */
 .bounce {
   animation: bounceUpDown 1.8s infinite;
 }
@@ -154,37 +151,42 @@ body.is-drawer-open #wa-bounce-{{ section.id }},
 
 @keyframes bounceUpDown {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+  50% { transform: translateY(-6px); }
 }
 
 @keyframes popBounce {
   0% { transform: scale(1) translateY(0); }
-  30% { transform: scale(1.1) translateY(-16px); }
+  30% { transform: scale(1.08) translateY(-7px); }
   60% { transform: scale(1) translateY(0); }
   100% { transform: scale(1); }
 }
 
-/* Mobile: Push all the way to extreme left edge & compact size so words are never blocked */
+/* Mobile: Same right-side TOTAL-row placement on mobile */
 @media screen and (max-width: 768px) {
   #wa-bounce-{{ section.id }},
-  #wa-bounce-{{ section.id }}.left,
-  #wa-bounce-{{ section.id }}.right {
-    left: {{ section.settings.side_space_mobile | default: 8 }}px !important;
-    right: auto !important;
-    bottom: {{ section.settings.bottom_space | default: 20 }}px !important;
+  #wa-bounce-{{ section.id }}.right,
+  #wa-bounce-{{ section.id }}.left {
+    top: {{ section.settings.top_space_mobile | default: 236 }}px !important;
+    bottom: auto !important;
+    right: {{ section.settings.right_space_mobile | default: 10 }}px !important;
+    left: auto !important;
   }
 
   #wa-bounce-{{ section.id }} a {
-    width: {{ section.settings.size_mobile | default: 48 }}px !important;
-    height: {{ section.settings.size_mobile | default: 48 }}px !important;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.28) !important;
+    width: {{ section.settings.icon_size_mobile | default: 42 }}px !important;
+    height: {{ section.settings.icon_size_mobile | default: 42 }}px !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.26) !important;
+  }
+
+  #CartDrawer-ColumnTotal {
+    padding-right: 54px !important;
   }
 }
 </style>
 
 <div
   id="wa-bounce-{{ section.id }}"
-  class="left"
+  class="right"
 >
   <a
     href="{{ section.settings.whatsapp_link }}"
@@ -204,21 +206,38 @@ body.is-drawer-open #wa-bounce-{{ section.id }},
     var waBtn = document.getElementById("wa-bounce-{{ section.id }}");
     if (!waBtn) return;
 
-    function checkDrawerState() {
+    function alignNearCartTotal() {
       var drawer = document.querySelector("cart-drawer, #CartDrawer, .drawer");
-      var isBodyOverflow = document.body.classList.contains("overflow-hidden") || document.body.classList.contains("cart-drawer-open");
-      var isDrawerActive = drawer && (drawer.classList.contains("active") || (drawer.getAttribute("aria-hidden") === "false" && drawer.classList.contains("animate")));
+      var isDrawerOpen = drawer && drawer.classList.contains("active");
 
-      if (isDrawerActive || isBodyOverflow) {
-        waBtn.classList.add("cart-open-hidden");
-        waBtn.style.display = "none";
-      } else {
-        waBtn.classList.remove("cart-open-hidden");
-        waBtn.style.display = "";
+      if (!isDrawerOpen) {
+        waBtn.style.removeProperty("top");
+        return;
+      }
+
+      var totalHeading = document.getElementById("CartDrawer-ColumnTotal");
+      if (!totalHeading) {
+        waBtn.style.removeProperty("top");
+        return;
+      }
+
+      var rect = totalHeading.getBoundingClientRect();
+      var btnRect = waBtn.getBoundingClientRect();
+      var btnH = btnRect.height || (window.innerWidth <= 768 ? 42 : 46);
+
+      if (rect.height > 0 && rect.top >= 140 && rect.top <= 420) {
+        var alignedTop = Math.round(rect.top + (rect.height - btnH) / 2);
+        waBtn.style.setProperty("top", alignedTop + "px", "important");
       }
     }
 
-    var observer = new MutationObserver(checkDrawerState);
+    function scheduleAlign() {
+      alignNearCartTotal();
+      setTimeout(alignNearCartTotal, 80);
+      setTimeout(alignNearCartTotal, 260);
+    }
+
+    var observer = new MutationObserver(scheduleAlign);
     observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
     var drawerEl = document.querySelector("cart-drawer, #CartDrawer");
@@ -227,21 +246,17 @@ body.is-drawer-open #wa-bounce-{{ section.id }},
     }
 
     ["cart-drawer:open", "cart:updated", "cart:refresh"].forEach(function(ev) {
-      document.addEventListener(ev, function() {
-        setTimeout(checkDrawerState, 50);
-      });
+      document.addEventListener(ev, scheduleAlign);
     });
 
+    window.addEventListener("resize", alignNearCartTotal);
     document.addEventListener("click", function(e) {
-      if (e.target.closest("#cart-icon-bubble, a[href*='/cart'], .header__icon--cart, .cart-icon")) {
-        setTimeout(checkDrawerState, 60);
-      }
-      if (e.target.closest(".drawer__close, #CartDrawer-Overlay, [data-drawer-close]")) {
-        setTimeout(checkDrawerState, 100);
+      if (e.target.closest("#cart-icon-bubble, a[href*='/cart'], .header__icon--cart, .cart-icon, .drawer__close, #CartDrawer-Overlay")) {
+        scheduleAlign();
       }
     });
 
-    checkDrawerState();
+    alignNearCartTotal();
   })();
 </script>
 {% endif %}
