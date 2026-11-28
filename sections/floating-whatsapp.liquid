@@ -29,18 +29,18 @@
       "id": "top_space",
       "label": "Top Distance Desktop (px)",
       "min": 60,
-      "max": 500,
-      "step": 4,
-      "default": 212
+      "max": 460,
+      "step": 5,
+      "default": 210
     },
     {
       "type": "range",
       "id": "top_space_mobile",
       "label": "Top Distance Mobile (px)",
       "min": 60,
-      "max": 500,
-      "step": 4,
-      "default": 236
+      "max": 460,
+      "step": 5,
+      "default": 235
     },
     {
       "type": "range",
@@ -110,7 +110,7 @@
 #wa-bounce-{{ section.id }}.right,
 #wa-bounce-{{ section.id }}.left {
   position: fixed !important;
-  top: {{ section.settings.top_space | default: 212 }}px !important;
+  top: {{ section.settings.top_space | default: 210 }}px !important;
   bottom: auto !important;
   right: {{ section.settings.right_space | default: 14 }}px !important;
   left: auto !important;
@@ -166,7 +166,7 @@
   #wa-bounce-{{ section.id }},
   #wa-bounce-{{ section.id }}.right,
   #wa-bounce-{{ section.id }}.left {
-    top: {{ section.settings.top_space_mobile | default: 236 }}px !important;
+    top: {{ section.settings.top_space_mobile | default: 235 }}px !important;
     bottom: auto !important;
     right: {{ section.settings.right_space_mobile | default: 10 }}px !important;
     left: auto !important;
